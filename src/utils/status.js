@@ -1,0 +1,39 @@
+const covers = (s, date) => {
+  return s.effectiveFrom <= date && (!s.effectiveTo || s.effectiveTo > date)
+}
+
+export const scheduleFor = (schedules, itemId, date) => {
+  return schedules.find((s) => s.itemId === itemId && covers(s, date))
+}
+
+export const itemsOn = (items, schedules, date) => {
+  return items.flatMap((item) => {
+    const schedule = scheduleFor(schedules, item.id, date)
+    if (!schedule) return []
+
+    const { minimum, goal } = schedule
+    return [{ ...item, minimum, goal }]
+  })
+}
+
+export const completedCount = (completions, itemId, date, goal) => {
+  return (completions[date]?.[itemId] ?? []).filter((slot) => slot < goal).length
+}
+
+export const itemStatus = (count, { minimum, goal }) => {
+  if (count >= goal) return "goal"
+  return count >= minimum ? "minimum" : "incomplete"
+}
+
+export const dayStatus = ({ items, schedules, completions }, date, today) => {
+  const active = itemsOn(items, schedules, date)
+  if (date > today || !active.length) return "none"
+
+  const statuses = active.map((item) => {
+    return itemStatus(completedCount(completions, item.id, date, item.goal), item)
+  })
+
+  if (statuses.every((s) => s === "goal")) return "goal"
+
+  return statuses.includes("incomplete") ? "incomplete" : "minimum"
+}

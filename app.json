@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "My Daily Tracker",
+    "slug": "my-daily-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "expo-status-bar",
+      "expo-sqlite"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+const pad = (n) => String(n).padStart(2, "0")
+
+export const toDateKey = (d) => {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+export const fromDateKey = (key) => {
+  const [y, m, d] = key.split("-").map(Number)
+  return new Date(y, m - 1, d)
+}
+
+export const todayKey = () => toDateKey(new Date())
+
+export const addDays = (key, n) => {
+  const d = fromDateKey(key)
+  d.setDate(d.getDate() + n)
+  return toDateKey(d)
+}
+
+export const monthDays = (year, month) => {
+  const offset = new Date(year, month, 1).getDay()
+  const count = new Date(year, month + 1, 0).getDate()
+
+  const days = Array.from({ length: count }, (_, i) => {
+    return toDateKey(new Date(year, month, i + 1))
+  })
+
+  return [...Array(offset).fill(null), ...days]
+}
