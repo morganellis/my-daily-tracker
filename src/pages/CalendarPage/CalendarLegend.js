@@ -3,7 +3,7 @@ import styles, { statusStyles } from "./styles"
 
 const legendEntries = [
   { status: "goal", label: "Stretch goal achieved" },
-  { status: "minimum", label: "Daily minimum complete" },
+  { status: "minimum", label: "Daily complete" },
   { status: "inProgress", label: "In progress" },
   { status: "incomplete", label: "Incomplete" },
 ]
