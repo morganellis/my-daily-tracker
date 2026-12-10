@@ -7,7 +7,7 @@ import styles from "./styles"
 
 const statusMessage = (status, remaining, hasStretchGoal) => {
   if (status === "goal") return hasStretchGoal ? "Stretch goal achieved!" : "Goal achieved!"
-  if (status === "minimum") return "Daily minimum complete!"
+  if (status === "minimum") return "Daily complete!"
 
   return `${remaining} min remaining`
 }
