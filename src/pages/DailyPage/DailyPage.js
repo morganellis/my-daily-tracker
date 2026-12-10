@@ -1,11 +1,14 @@
-import { useMemo } from "react"
-import { ScrollView, Text } from "react-native"
+import { useCallback, useMemo } from "react"
+import { Text } from "react-native"
+import Animated, { useAnimatedRef } from "react-native-reanimated"
 import { SafeAreaView } from "react-native-safe-area-context"
+import Sortable from "react-native-sortables"
 import PageHeader from "../../components/PageHeader"
 import PrevNextNav from "../../components/PrevNextNav"
 import { addDays, formatDayLabel } from "../../utils/dates"
 import { completedCount, itemsOn } from "../../utils/status"
 import { useStore } from "../../store"
+import { mergeVisibleOrder } from "./dailyPageUtils"
 import ListItem from "./ListItem"
 import styles from "./styles"
 
@@ -16,6 +19,8 @@ const DailyPage = ({ navigation }) => {
   const selectedDate = useStore((s) => s.selectedDate)
   const setSelectedDate = useStore((s) => s.setSelectedDate)
   const toggleCompletion = useStore((s) => s.toggleCompletion)
+  const reorderItems = useStore((s) => s.reorderItems)
+  const scrollRef = useAnimatedRef()
 
   const addAction = {
     icon: "plus-thick",
@@ -28,9 +33,34 @@ const DailyPage = ({ navigation }) => {
     [items, schedules, selectedDate],
   )
 
+  const renderItem = useCallback(
+    ({ item }) => {
+      return (
+        <ListItem
+          item={item}
+          completedSlots={completions[selectedDate]?.[item.id] ?? []}
+          count={completedCount(completions, item.id, selectedDate, item.goal)}
+          onToggle={(slot) => toggleCompletion(item.id, slot, item.goal)}
+          onEdit={() => navigation.navigate("ItemForm", { itemId: item.id })}
+        />
+      )
+    },
+    [completions, selectedDate, toggleCompletion, navigation],
+  )
+
+  const saveOrder = ({ data }) => {
+    const allIds = items.map((item) => item.id)
+    reorderItems(
+      mergeVisibleOrder(
+        allIds,
+        data.map((item) => item.id),
+      ),
+    )
+  }
+
   return (
     <SafeAreaView style={styles.page} edges={["top"]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <Animated.ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
         <PageHeader title="Daily" action={addAction} />
 
         <PrevNextNav
@@ -43,19 +73,19 @@ const DailyPage = ({ navigation }) => {
           <Text style={styles.emptyMessage}>Nothing scheduled for this day.</Text>
         )}
 
-        {dayItems.map((item) => {
-          return (
-            <ListItem
-              key={item.id}
-              item={item}
-              completedSlots={completions[selectedDate]?.[item.id] ?? []}
-              count={completedCount(completions, item.id, selectedDate, item.goal)}
-              onToggle={(slot) => toggleCompletion(item.id, slot, item.goal)}
-              onEdit={() => navigation.navigate("ItemForm", { itemId: item.id })}
-            />
-          )
-        })}
-      </ScrollView>
+        <Sortable.Grid
+          columns={1}
+          data={dayItems}
+          renderItem={renderItem}
+          keyExtractor={(item) => String(item.id)}
+          onDragEnd={saveOrder}
+          scrollableRef={scrollRef}
+          dragActivationDelay={300}
+          overDrag="vertical"
+          activeItemScale={1.03}
+          inactiveItemOpacity={0.4}
+        />
+      </Animated.ScrollView>
     </SafeAreaView>
   )
 }

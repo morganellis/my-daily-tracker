@@ -1,4 +1,6 @@
-import { Pressable, Text, View } from "react-native"
+import { Text, View } from "react-native"
+import Animated, { interpolateColor, useAnimatedStyle } from "react-native-reanimated"
+import Sortable, { useItemContext } from "react-native-sortables"
 import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { itemStatus } from "../../utils/status"
 import { colors } from "../../theme"
@@ -15,15 +17,24 @@ const statusMessage = (status, remaining, hasStretchGoal) => {
 const ListItem = ({ item, completedSlots, count, onToggle, onEdit }) => {
   const { title, minimum, goal } = item
   const slots = [...Array(goal).keys()]
+  const { activationAnimationProgress } = useItemContext()
+
+  const dragHighlight = useAnimatedStyle(() => {
+    const background = [colors.background.page, colors.background.card]
+
+    return {
+      backgroundColor: interpolateColor(activationAnimationProgress.value, [0, 1], background),
+    }
+  })
 
   return (
-    <View style={styles.listItem}>
+    <Animated.View style={[styles.listItem, dragHighlight]}>
       <View style={styles.listItemHeader}>
         <View style={styles.listItemTitleGroup}>
           <Text style={styles.listItemTitle}>{title}</Text>
-          <Pressable onPress={onEdit} hitSlop={12} accessibilityLabel={`Edit ${title}`}>
+          <Sortable.Touchable onTap={onEdit} accessibilityLabel={`Edit ${title}`}>
             <MaterialCommunityIcons name="pencil" size={20} color={colors.text.secondary} />
-          </Pressable>
+          </Sortable.Touchable>
         </View>
 
         <Text style={styles.listItemCount}>
@@ -52,7 +63,9 @@ const ListItem = ({ item, completedSlots, count, onToggle, onEdit }) => {
           {statusMessage(itemStatus(count, item), minimum - count, goal > minimum)}
         </Text>
       </View>
-    </View>
+
+      <View style={styles.listItemDivider} />
+    </Animated.View>
   )
 }
 

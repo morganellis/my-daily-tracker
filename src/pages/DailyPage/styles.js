@@ -22,9 +22,18 @@ export default StyleSheet.create({
   },
 
   listItem: {
-    paddingVertical: spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border.divider,
+    marginHorizontal: -spacing.md,
+    padding: spacing.md,
+    borderRadius: borderRadius.card,
+  },
+
+  listItemDivider: {
+    position: "absolute",
+    left: spacing.md,
+    right: spacing.md,
+    bottom: 0,
+    height: 1,
+    backgroundColor: colors.border.divider,
   },
 
   listItemHeader: {

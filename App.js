@@ -1,5 +1,7 @@
 import { useEffect } from "react"
+import { StyleSheet } from "react-native"
 import { StatusBar } from "expo-status-bar"
+import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { SafeAreaProvider } from "react-native-safe-area-context"
 import { Arimo_400Regular, Arimo_700Bold, useFonts } from "@expo-google-fonts/arimo"
 import { MaterialCommunityIcons } from "@expo/vector-icons"
@@ -76,20 +78,22 @@ const App = () => {
   if (loading || !fontsLoaded) return null
 
   return (
-    <SafeAreaProvider>
-      <NavigationContainer theme={navigationTheme}>
-        <Stack.Navigator screenOptions={stackOptions}>
-          <Stack.Screen name="Tabs" component={TabPages} options={{ headerShown: false }} />
-          <Stack.Screen
-            name="ItemForm"
-            component={ItemFormPage}
-            options={{ animation: "none", headerShown: false }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
-      <Celebration />
-      <StatusBar style="light" />
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={StyleSheet.absoluteFill}>
+      <SafeAreaProvider>
+        <NavigationContainer theme={navigationTheme}>
+          <Stack.Navigator screenOptions={stackOptions}>
+            <Stack.Screen name="Tabs" component={TabPages} options={{ headerShown: false }} />
+            <Stack.Screen
+              name="ItemForm"
+              component={ItemFormPage}
+              options={{ animation: "none", headerShown: false }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+        <Celebration />
+        <StatusBar style="light" />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   )
 }
 
