@@ -5,12 +5,12 @@ const unicornTiming = {
   delay: 50,
   sweep: 2250,
   hold: 100,
-  fade: 300,
+  fade: 1000,
 }
 
 export const celebrationLevels = {
   minimum: {
-    duration: 1500,
+    duration: 1000,
     layers: [{ Layer: ConfettiLayer }],
   },
 
