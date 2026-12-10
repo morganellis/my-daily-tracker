@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { StatusBar } from "expo-status-bar"
 import { SafeAreaProvider } from "react-native-safe-area-context"
-import { Inter_400Regular, Inter_700Bold, useFonts } from "@expo-google-fonts/inter"
+import { Arimo_400Regular, Arimo_700Bold, useFonts } from "@expo-google-fonts/arimo"
 import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
 import { DarkTheme, NavigationContainer } from "@react-navigation/native"
@@ -66,7 +66,7 @@ const TabPages = () => {
 const App = () => {
   const initialize = useStore((s) => s.initialize)
   const loading = useStore((s) => s.loading)
-  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_700Bold })
+  const [fontsLoaded] = useFonts({ Arimo_400Regular, Arimo_700Bold })
 
   useEffect(() => {
     initialize()

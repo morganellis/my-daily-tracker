@@ -23,12 +23,13 @@ const ItemFormPage = ({ navigation, route }) => {
   const itemIndex = items.findIndex((i) => i.id === route.params?.itemId)
   const item = items[itemIndex]
   const schedule = item && scheduleFor(schedules, item.id, selectedDate)
+  const startDate = route.params?.date ?? selectedDate
 
   const [title, setTitle] = useState(item?.title ?? "")
   const [minimum, setMinimum] = useState(schedule?.minimum ?? 1)
   const [goal, setGoal] = useState(schedule?.goal ?? 1)
   const [recurring, setRecurring] = useState(true)
-  const [dates, setDates] = useState([selectedDate])
+  const [dates, setDates] = useState([startDate])
 
   const canSave = Boolean(title.trim()) && (recurring || dates.length > 0)
   const closeAction = { icon: "close-thick", label: "Close", onPress: navigation.goBack }
@@ -42,7 +43,7 @@ const ItemFormPage = ({ navigation, route }) => {
     const values = { title: title.trim(), minimum, goal }
 
     if (item) await updateItem(item.id, values)
-    else await createItem({ ...values, recurring, dates: recurring ? [selectedDate] : dates })
+    else await createItem({ ...values, recurring, dates: recurring ? [startDate] : dates })
 
     navigation.goBack()
   }
@@ -102,7 +103,7 @@ const ItemFormPage = ({ navigation, route }) => {
             </Pressable>
 
             {recurring ? (
-              <Text style={styles.helperText}>Every day from {formatDayLabel(selectedDate)}</Text>
+              <Text style={styles.helperText}>Every day from {formatDayLabel(startDate)}</Text>
             ) : (
               <DateSelector dates={dates} onChange={setDates} />
             )}

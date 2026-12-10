@@ -1,5 +1,5 @@
 import { create } from "zustand"
-import { todayKey } from "./utils/dates"
+import { fromDateKey, todayKey } from "./utils/dates"
 import { slotToToggle } from "./utils/status"
 import * as db from "./db"
 
@@ -13,7 +13,7 @@ const groupCompletions = (rows) => {
   return grouped
 }
 
-const now = new Date()
+const today = fromDateKey(todayKey())
 
 export const useStore = create((set, get) => {
   const withReload = async (op) => {
@@ -27,7 +27,7 @@ export const useStore = create((set, get) => {
     schedules: [],
     completions: {},
     selectedDate: todayKey(),
-    calendarMonth: { year: now.getFullYear(), month: now.getMonth() },
+    calendarMonth: { year: today.getFullYear(), month: today.getMonth() },
 
     initialize: async () => {
       await db.initDb()

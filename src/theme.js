@@ -44,8 +44,8 @@ export const borderRadius = {
 }
 
 export const fontFamily = {
-  regular: "Inter_400Regular",
-  bold: "Inter_700Bold",
+  regular: "Arimo_400Regular",
+  bold: "Arimo_700Bold",
 }
 
 export const fontSize = {

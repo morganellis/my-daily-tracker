@@ -9,7 +9,9 @@ export const fromDateKey = (key) => {
   return new Date(y, m - 1, d)
 }
 
-export const todayKey = () => toDateKey(new Date())
+const todayOffset = __DEV__ ? Number(process.env.EXPO_PUBLIC_TODAY_OFFSET ?? 0) : 0
+
+export const todayKey = () => addDays(toDateKey(new Date()), todayOffset)
 
 export const addDays = (key, n) => {
   const d = fromDateKey(key)
@@ -43,4 +45,9 @@ const shortDateFormat = { month: "short", day: "numeric" }
 
 export const formatShortDate = (key) => {
   return fromDateKey(key).toLocaleDateString("en-US", shortDateFormat)
+}
+
+export const addMonths = ({ year, month }, n) => {
+  const d = new Date(year, month + n, 1)
+  return { year: d.getFullYear(), month: d.getMonth() }
 }

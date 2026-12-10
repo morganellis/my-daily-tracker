@@ -1,4 +1,12 @@
-import { completedCount, dayStatus, itemStatus, itemsOn, scheduleFor, slotToToggle } from "./status"
+import {
+  completedCount,
+  dayStatus,
+  itemStatus,
+  itemsOn,
+  minimumProgress,
+  scheduleFor,
+  slotToToggle,
+} from "./status"
 
 const items = [
   { id: 1, title: "A" },
@@ -92,7 +100,12 @@ describe("dayStatus", () => {
   it("does not let one item make up for another", () => {
     const completions = { "2026-12-15": { 1: slots(10), 2: slots(2) } }
 
-    expect(status("2026-12-15", completions)).toBe("incomplete")
+    expect(status("2026-12-15", completions)).toBe("inProgress")
+  })
+
+  it("is in progress with some completions and incomplete with none", () => {
+    expect(status("2026-12-10", { "2026-12-10": { 1: slots(2) } })).toBe("inProgress")
+    expect(status("2026-12-10", {})).toBe("incomplete")
   })
 })
 
@@ -107,5 +120,21 @@ describe("slotToToggle", () => {
 
   it("ignores hidden slots past a lowered goal", () => {
     expect(slotToToggle([0, 1, 2, 9], 0, 8)).toEqual({ slot: 2, checked: false })
+  })
+})
+
+describe("minimumProgress", () => {
+  const progress = (date, completions) => minimumProgress({ items, schedules, completions }, date)
+
+  it("is the share of all minimums met that day", () => {
+    expect(progress("2026-12-15", { "2026-12-15": { 1: slots(4), 2: slots(1) } })).toBe(5 / 11)
+  })
+
+  it("caps each item at its minimum so one item can't fill in for another", () => {
+    expect(progress("2026-12-15", { "2026-12-15": { 1: slots(10) } })).toBe(8 / 11)
+  })
+
+  it("is zero when nothing is scheduled", () => {
+    expect(progress("2026-12-01", {})).toBe(0)
   })
 })

@@ -29,13 +29,13 @@ export const dayStatus = ({ items, schedules, completions }, date, today) => {
   const active = itemsOn(items, schedules, date)
   if (date > today || !active.length) return "none"
 
-  const statuses = active.map((item) => {
-    return itemStatus(completedCount(completions, item.id, date, item.goal), item)
-  })
+  const counts = active.map((item) => completedCount(completions, item.id, date, item.goal))
+  const statuses = active.map((item, i) => itemStatus(counts[i], item))
 
   if (statuses.every((s) => s === "goal")) return "goal"
+  if (!statuses.includes("incomplete")) return "minimum"
 
-  return statuses.includes("incomplete") ? "incomplete" : "minimum"
+  return counts.some((count) => count > 0) ? "inProgress" : "incomplete"
 }
 
 export const slotToToggle = (slots, tappedSlot, goal) => {
@@ -44,4 +44,16 @@ export const slotToToggle = (slots, tappedSlot, goal) => {
 
   const nextSlot = [...Array(goal).keys()].find((slot) => !slots.includes(slot))
   return { slot: nextSlot, checked: true }
+}
+
+export const minimumProgress = ({ items, schedules, completions }, date) => {
+  const active = itemsOn(items, schedules, date)
+  if (!active.length) return 0
+
+  const required = active.reduce((sum, item) => sum + item.minimum, 0)
+  const done = active.reduce((sum, item) => {
+    return sum + Math.min(completedCount(completions, item.id, date, item.goal), item.minimum)
+  }, 0)
+
+  return done / required
 }
