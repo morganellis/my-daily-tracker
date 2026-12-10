@@ -1,6 +1,6 @@
 import { create } from "zustand"
 import { fromDateKey, todayKey } from "./utils/dates"
-import { slotToToggle } from "./utils/status"
+import { celebrationFor, dayStatus, slotToToggle } from "./utils/status"
 import * as db from "./db"
 
 const groupCompletions = (rows) => {
@@ -28,6 +28,7 @@ export const useStore = create((set, get) => {
     completions: {},
     selectedDate: todayKey(),
     calendarMonth: { year: today.getFullYear(), month: today.getMonth() },
+    celebration: null,
 
     initialize: async () => {
       await db.initDb()
@@ -44,6 +45,8 @@ export const useStore = create((set, get) => {
 
     setCalendarMonth: (calendarMonth) => set({ calendarMonth }),
 
+    clearCelebration: () => set({ celebration: null }),
+
     createItem: (item) => withReload(db.createItem(item)),
 
     updateItem: (id, changes) => {
@@ -57,20 +60,26 @@ export const useStore = create((set, get) => {
     reorderItems: (ids) => withReload(db.reorderItems(ids)),
 
     toggleCompletion: (itemId, tappedSlot, goal) => {
-      const { selectedDate: date, completions } = get()
+      const { selectedDate: date, items, schedules, completions } = get()
       const slots = completions[date]?.[itemId] ?? []
       const { slot, checked } = slotToToggle(slots, tappedSlot, goal)
       const next = checked ? [...slots, slot] : slots.filter((s) => s !== slot)
 
-      set({
-        completions: {
-          ...completions,
-          [date]: {
-            ...completions[date],
-            [itemId]: next,
-          },
+      const nextCompletions = {
+        ...completions,
+        [date]: {
+          ...completions[date],
+          [itemId]: next,
         },
-      })
+      }
+
+      const today = todayKey()
+      const statusBefore = dayStatus({ items, schedules, completions }, date, today)
+      const statusAfter = dayStatus({ items, schedules, completions: nextCompletions }, date, today)
+      const level = celebrationFor(statusBefore, statusAfter)
+
+      set({ completions: nextCompletions })
+      if (level) set({ celebration: { level, id: Date.now() } })
 
       return (checked ? db.addCompletion : db.removeCompletion)(itemId, date, slot)
     },

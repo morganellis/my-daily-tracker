@@ -5,8 +5,8 @@ import { colors } from "../../theme"
 import Checkbox from "./Checkbox"
 import styles from "./styles"
 
-const statusMessage = (status, remaining) => {
-  if (status === "goal") return "Stretch goal achieved!"
+const statusMessage = (status, remaining, hasStretchGoal) => {
+  if (status === "goal") return hasStretchGoal ? "Stretch goal achieved!" : "Goal achieved!"
   if (status === "minimum") return "Daily minimum complete!"
 
   return `${remaining} min remaining`
@@ -49,7 +49,7 @@ const ListItem = ({ item, completedSlots, count, onToggle, onEdit }) => {
           Min {minimum} · Goal {goal}
         </Text>
         <Text style={styles.listItemCaption}>
-          {statusMessage(itemStatus(count, item), minimum - count)}
+          {statusMessage(itemStatus(count, item), minimum - count, goal > minimum)}
         </Text>
       </View>
     </View>

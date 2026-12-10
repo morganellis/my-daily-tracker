@@ -57,3 +57,12 @@ export const minimumProgress = ({ items, schedules, completions }, date) => {
 
   return done / required
 }
+
+const celebrationRank = { minimum: 1, goal: 2 }
+
+export const celebrationFor = (statusBefore, statusAfter) => {
+  const rankBefore = celebrationRank[statusBefore] ?? 0
+  const rankAfter = celebrationRank[statusAfter] ?? 0
+
+  return rankAfter > rankBefore ? statusAfter : null
+}

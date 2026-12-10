@@ -1,4 +1,5 @@
 import {
+  celebrationFor,
   completedCount,
   dayStatus,
   itemStatus,
@@ -136,5 +137,19 @@ describe("minimumProgress", () => {
 
   it("is zero when nothing is scheduled", () => {
     expect(progress("2026-12-01", {})).toBe(0)
+  })
+})
+
+describe("celebrationFor", () => {
+  it("celebrates when the day first reaches minimum or goal", () => {
+    expect(celebrationFor("inProgress", "minimum")).toBe("minimum")
+    expect(celebrationFor("minimum", "goal")).toBe("goal")
+    expect(celebrationFor("inProgress", "goal")).toBe("goal")
+  })
+
+  it("stays quiet when nothing new was reached", () => {
+    expect(celebrationFor("goal", "minimum")).toBeNull()
+    expect(celebrationFor("minimum", "minimum")).toBeNull()
+    expect(celebrationFor("incomplete", "inProgress")).toBeNull()
   })
 })

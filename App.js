@@ -6,6 +6,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
 import { DarkTheme, NavigationContainer } from "@react-navigation/native"
 import { createNativeStackNavigator } from "@react-navigation/native-stack"
+import Celebration from "./src/components/Celebration"
 import CalendarPage from "./src/pages/CalendarPage"
 import DailyPage from "./src/pages/DailyPage"
 import ItemFormPage from "./src/pages/ItemFormPage"
@@ -86,6 +87,7 @@ const App = () => {
           />
         </Stack.Navigator>
       </NavigationContainer>
+      <Celebration />
       <StatusBar style="light" />
     </SafeAreaProvider>
   )

@@ -26,6 +26,7 @@ export const colors = {
     minimum: palette.jade,
     goal: palette.raspberry,
   },
+  confetti: [palette.jade, palette.raspberry, "#f4f4f5", "#f5c84c", "#8ab4f8"],
 }
 
 export const spacing = {
