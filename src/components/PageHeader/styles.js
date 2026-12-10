@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native"
-import { borderRadius, colors, fontSize } from "../../theme"
+import { borderRadius, colors, fontFamily, fontSize } from "../../theme"
 
 export default StyleSheet.create({
   header: {
@@ -11,7 +11,7 @@ export default StyleSheet.create({
   title: {
     color: colors.text.primary,
     fontSize: fontSize.pageTitle,
-    fontWeight: "700",
+    fontFamily: fontFamily.bold,
     letterSpacing: -0.8,
   },
 

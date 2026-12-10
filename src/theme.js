@@ -43,6 +43,11 @@ export const borderRadius = {
   card: 14,
 }
 
+export const fontFamily = {
+  regular: "Inter_400Regular",
+  bold: "Inter_700Bold",
+}
+
 export const fontSize = {
   pageTitle: 40,
   itemTitle: 24,

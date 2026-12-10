@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native"
-import { borderRadius, colors, fontSize, palette, spacing } from "../../theme"
+import { borderRadius, colors, fontFamily, fontSize, palette, spacing } from "../../theme"
 
 export default StyleSheet.create({
   page: {
@@ -16,6 +16,7 @@ export default StyleSheet.create({
   emptyMessage: {
     marginTop: spacing.xl,
     color: colors.text.secondary,
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.body,
     textAlign: "center",
   },
@@ -41,11 +42,12 @@ export default StyleSheet.create({
   listItemTitle: {
     color: colors.text.primary,
     fontSize: fontSize.itemTitle,
-    fontWeight: "700",
+    fontFamily: fontFamily.bold,
   },
 
   listItemCount: {
     color: colors.text.secondary,
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.caption,
   },
 
@@ -57,6 +59,7 @@ export default StyleSheet.create({
 
   listItemCaption: {
     color: colors.text.secondary,
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.caption,
   },
 

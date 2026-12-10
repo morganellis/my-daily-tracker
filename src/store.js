@@ -1,5 +1,6 @@
 import { create } from "zustand"
 import { todayKey } from "./utils/dates"
+import { slotToToggle } from "./utils/status"
 import * as db from "./db"
 
 const groupCompletions = (rows) => {
@@ -55,11 +56,12 @@ export const useStore = create((set, get) => {
 
     reorderItems: (ids) => withReload(db.reorderItems(ids)),
 
-    toggleCompletion: (itemId, slot) => {
+    toggleCompletion: (itemId, tappedSlot, goal) => {
       const { selectedDate: date, completions } = get()
       const slots = completions[date]?.[itemId] ?? []
-      const done = slots.includes(slot)
-      const next = done ? slots.filter((s) => s !== slot) : [...slots, slot]
+      const { slot, checked } = slotToToggle(slots, tappedSlot, goal)
+      const next = checked ? [...slots, slot] : slots.filter((s) => s !== slot)
+
       set({
         completions: {
           ...completions,
@@ -69,7 +71,8 @@ export const useStore = create((set, get) => {
           },
         },
       })
-      return (done ? db.removeCompletion : db.addCompletion)(itemId, date, slot)
+
+      return (checked ? db.addCompletion : db.removeCompletion)(itemId, date, slot)
     },
   }
 })

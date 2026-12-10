@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native"
-import { Ionicons } from "@expo/vector-icons"
+import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { itemStatus } from "../../utils/status"
 import { colors } from "../../theme"
 import Checkbox from "./Checkbox"
@@ -9,7 +9,7 @@ const statusMessage = (status, remaining) => {
   if (status === "goal") return "Stretch goal achieved!"
   if (status === "minimum") return "Daily minimum complete!"
 
-  return `${remaining} remaining until your daily minimum.`
+  return `${remaining} min remaining`
 }
 
 const ListItem = ({ item, completedSlots, count, onToggle, onEdit }) => {
@@ -18,13 +18,11 @@ const ListItem = ({ item, completedSlots, count, onToggle, onEdit }) => {
 
   return (
     <View style={styles.listItem}>
-
       <View style={styles.listItemHeader}>
-
         <View style={styles.listItemTitleGroup}>
           <Text style={styles.listItemTitle}>{title}</Text>
           <Pressable onPress={onEdit} hitSlop={12} accessibilityLabel={`Edit ${title}`}>
-            <Ionicons name="pencil" size={14} color={colors.text.secondary} />
+            <MaterialCommunityIcons name="pencil" size={20} color={colors.text.secondary} />
           </Pressable>
         </View>
 
@@ -48,13 +46,12 @@ const ListItem = ({ item, completedSlots, count, onToggle, onEdit }) => {
 
       <View style={styles.listItemFooter}>
         <Text style={styles.listItemCaption}>
-          Minimum {minimum} · Goal {goal}
+          Min {minimum} · Goal {goal}
         </Text>
         <Text style={styles.listItemCaption}>
           {statusMessage(itemStatus(count, item), minimum - count)}
         </Text>
       </View>
-
     </View>
   )
 }

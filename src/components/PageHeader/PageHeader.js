@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native"
-import { Ionicons } from "@expo/vector-icons"
+import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { colors } from "../../theme"
 import styles from "./styles"
 
@@ -13,7 +13,7 @@ const PageHeader = ({ title, action }) => {
           onPress={action.onPress}
           accessibilityLabel={action.label}
         >
-          <Ionicons name={action.icon} size={32} color={colors.text.primary} />
+          <MaterialCommunityIcons name={action.icon} size={34} color={colors.text.primary} />
         </Pressable>
       )}
     </View>

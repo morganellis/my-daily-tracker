@@ -1,7 +1,8 @@
 import { useEffect } from "react"
 import { StatusBar } from "expo-status-bar"
 import { SafeAreaProvider } from "react-native-safe-area-context"
-import { Ionicons } from "@expo/vector-icons"
+import { Inter_400Regular, Inter_700Bold, useFonts } from "@expo-google-fonts/inter"
+import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
 import { DarkTheme, NavigationContainer } from "@react-navigation/native"
 import { createNativeStackNavigator } from "@react-navigation/native-stack"
@@ -10,7 +11,7 @@ import DailyPage from "./src/pages/DailyPage"
 import ItemFormPage from "./src/pages/ItemFormPage"
 import { todayKey } from "./src/utils/dates"
 import { useStore } from "./src/store"
-import { colors, fontSize } from "./src/theme"
+import { colors, fontFamily, fontSize } from "./src/theme"
 
 const Stack = createNativeStackNavigator()
 const Tabs = createBottomTabNavigator()
@@ -35,11 +36,11 @@ const tabOptions = {
   headerShown: false,
   tabBarActiveTintColor: colors.text.primary,
   tabBarInactiveTintColor: colors.text.secondary,
-  tabBarLabelStyle: { fontSize: fontSize.tabLabel },
+  tabBarLabelStyle: { fontFamily: fontFamily.regular, fontSize: fontSize.tabLabel },
 }
 
 const tabIcon = (name) => {
-  return ({ color, size }) => <Ionicons name={name} color={color} size={size} />
+  return ({ color, size }) => <MaterialCommunityIcons name={name} color={color} size={size} />
 }
 
 const TabPages = () => {
@@ -50,13 +51,13 @@ const TabPages = () => {
       <Tabs.Screen
         name="Daily"
         component={DailyPage}
-        options={{ tabBarIcon: tabIcon("checkbox-outline") }}
+        options={{ tabBarIcon: tabIcon("checkbox-marked-outline") }}
         listeners={{ tabPress: () => setSelectedDate(todayKey()) }}
       />
       <Tabs.Screen
         name="Calendar"
         component={CalendarPage}
-        options={{ tabBarIcon: tabIcon("calendar-outline") }}
+        options={{ tabBarIcon: tabIcon("calendar-month-outline") }}
       />
     </Tabs.Navigator>
   )
@@ -65,12 +66,13 @@ const TabPages = () => {
 const App = () => {
   const initialize = useStore((s) => s.initialize)
   const loading = useStore((s) => s.loading)
+  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_700Bold })
 
   useEffect(() => {
     initialize()
   }, [initialize])
 
-  if (loading) return null
+  if (loading || !fontsLoaded) return null
 
   return (
     <SafeAreaProvider>

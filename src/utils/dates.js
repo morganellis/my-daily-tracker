@@ -38,3 +38,9 @@ export const formatDayLabel = (key) => {
 export const formatMonthLabel = (year, month) => {
   return new Date(year, month, 1).toLocaleDateString("en-US", monthLabelFormat)
 }
+
+const shortDateFormat = { month: "short", day: "numeric" }
+
+export const formatShortDate = (key) => {
+  return fromDateKey(key).toLocaleDateString("en-US", shortDateFormat)
+}

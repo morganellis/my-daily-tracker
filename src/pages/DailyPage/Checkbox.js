@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native"
-import { Ionicons } from "@expo/vector-icons"
+import { MaterialCommunityIcons } from "@expo/vector-icons"
 import { colors } from "../../theme"
 import styles from "./styles"
 
@@ -20,7 +20,9 @@ const Checkbox = ({ checked, isGoalSlot, onPress }) => {
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
       >
-        {checked && <Ionicons name="checkmark" size={20} color={colors.text.primary} />}
+        {checked && (
+          <MaterialCommunityIcons name="check-bold" size={24} color={colors.text.primary} />
+        )}
       </Pressable>
     </View>
   )

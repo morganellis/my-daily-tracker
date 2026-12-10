@@ -5,7 +5,12 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "plugins": ["expo-status-bar", "expo-sqlite", "@react-native-community/datetimepicker"],
+    "plugins": [
+      "expo-status-bar",
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      "expo-font"
+    ],
     "backgroundColor": "#101012"
   }
 }

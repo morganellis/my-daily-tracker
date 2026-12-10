@@ -1,4 +1,4 @@
-import { completedCount, dayStatus, itemStatus, itemsOn, scheduleFor } from "./status"
+import { completedCount, dayStatus, itemStatus, itemsOn, scheduleFor, slotToToggle } from "./status"
 
 const items = [
   { id: 1, title: "A" },
@@ -93,5 +93,19 @@ describe("dayStatus", () => {
     const completions = { "2026-12-15": { 1: slots(10), 2: slots(2) } }
 
     expect(status("2026-12-15", completions)).toBe("incomplete")
+  })
+})
+
+describe("slotToToggle", () => {
+  it("checks the next slot in sequence no matter which box is tapped", () => {
+    expect(slotToToggle([0, 1], 6, 8)).toEqual({ slot: 2, checked: true })
+  })
+
+  it("unchecks the last checked slot no matter which checked box is tapped", () => {
+    expect(slotToToggle([0, 1, 2, 3, 4, 5, 6], 1, 8)).toEqual({ slot: 6, checked: false })
+  })
+
+  it("ignores hidden slots past a lowered goal", () => {
+    expect(slotToToggle([0, 1, 2, 9], 0, 8)).toEqual({ slot: 2, checked: false })
   })
 })

@@ -18,7 +18,7 @@ const DailyPage = ({ navigation }) => {
   const toggleCompletion = useStore((s) => s.toggleCompletion)
 
   const addAction = {
-    icon: "add",
+    icon: "plus-thick",
     label: "Add item",
     onPress: () => navigation.navigate("ItemForm"),
   }
@@ -50,12 +50,11 @@ const DailyPage = ({ navigation }) => {
               item={item}
               completedSlots={completions[selectedDate]?.[item.id] ?? []}
               count={completedCount(completions, item.id, selectedDate, item.goal)}
-              onToggle={(slot) => toggleCompletion(item.id, slot)}
+              onToggle={(slot) => toggleCompletion(item.id, slot, item.goal)}
               onEdit={() => navigation.navigate("ItemForm", { itemId: item.id })}
             />
           )
         })}
-
       </ScrollView>
     </SafeAreaView>
   )

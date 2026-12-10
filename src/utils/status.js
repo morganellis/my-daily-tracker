@@ -37,3 +37,11 @@ export const dayStatus = ({ items, schedules, completions }, date, today) => {
 
   return statuses.includes("incomplete") ? "incomplete" : "minimum"
 }
+
+export const slotToToggle = (slots, tappedSlot, goal) => {
+  const visibleSlots = slots.filter((slot) => slot < goal)
+  if (visibleSlots.includes(tappedSlot)) return { slot: Math.max(...visibleSlots), checked: false }
+
+  const nextSlot = [...Array(goal).keys()].find((slot) => !slots.includes(slot))
+  return { slot: nextSlot, checked: true }
+}
