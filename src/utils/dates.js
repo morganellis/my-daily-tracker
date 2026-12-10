@@ -27,3 +27,14 @@ export const monthDays = (year, month) => {
 
   return [...Array(offset).fill(null), ...days]
 }
+
+const dayLabelFormat = { weekday: "short", month: "long", day: "numeric" }
+const monthLabelFormat = { month: "long", year: "numeric" }
+
+export const formatDayLabel = (key) => {
+  return fromDateKey(key).toLocaleDateString("en-US", dayLabelFormat)
+}
+
+export const formatMonthLabel = (year, month) => {
+  return new Date(year, month, 1).toLocaleDateString("en-US", monthLabelFormat)
+}

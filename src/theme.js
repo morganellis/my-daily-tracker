@@ -9,6 +9,7 @@ export const colors = {
     page: "#101012",
     card: "#1c1c20",
     button: "#222226",
+    tabBar: "#17171a",
   },
   border: {
     divider: "#29292e",
@@ -43,8 +44,9 @@ export const borderRadius = {
 }
 
 export const fontSize = {
-  pageTitle: 28,
-  itemTitle: 16,
-  body: 15,
-  caption: 13,
+  pageTitle: 40,
+  itemTitle: 24,
+  body: 22,
+  caption: 18,
+  tabLabel: 15,
 }
